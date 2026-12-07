@@ -82,14 +82,14 @@ public class SelectiveDropHighlighterClient implements ClientModInitializer {
                         if (SDHConfig.HIGHLIGHTED_ITEMS.contains(item)) {
                             // REMOVE logic
                             SDHConfig.HIGHLIGHTED_ITEMS.remove(item);
-                            client.player.sendMessage(Text.literal("§eRemoved §6" + itemName), true);
+                            client.player.sendMessage(Text.literal("§6[SDH] §eRemoved: §f" + itemName), true);
 
                             // Low pitch pling for removal
                             playPling(client, 0.8f);
                         } else {
                             // ADD logic
                             SDHConfig.HIGHLIGHTED_ITEMS.add(item);
-                            client.player.sendMessage(Text.literal("§aAdded §6" + itemName), true);
+                            client.player.sendMessage(Text.literal("§6[SDH] §aAdded: §f" + itemName), true);
 
                             // High pitch pling for success
                             playPling(client, 1.2f);

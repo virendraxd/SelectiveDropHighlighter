@@ -13,24 +13,17 @@
   },
   "license": "CC0-1.0",
   "icon": "assets/selective-drop-highlighter/icon.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "com.knightgost.sdh.SelectiveDropHighlighterClient"
     ],
     "modmenu": [
       "com.knightgost.sdh.SDHModMenuImpl"
-    ],
-    "main": [
-      "com.knightgost.sdh.SelectiveDropHighlighter"
     ]
   },
   "mixins": [
-    "selective-drop-highlighter.mixins.json",
-    {
-      "config": "selective-drop-highlighter.client.mixins.json",
-      "environment": "client"
-    }
+       "selective-drop-highlighter.client.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
