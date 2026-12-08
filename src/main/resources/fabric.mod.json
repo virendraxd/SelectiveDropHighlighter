@@ -11,7 +11,7 @@
     "homepage": "https://github.com/virendraxd/SelectiveDropHighlighter",
     "sources": "https://github.com/virendraxd/SelectiveDropHighlighter"
   },
-  "license": "CC0-1.0",
+  "license": "GPL-3.0-only",
   "icon": "assets/selective-drop-highlighter/icon.png",
   "environment": "client",
   "entrypoints": {

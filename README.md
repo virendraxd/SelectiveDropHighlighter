@@ -1,6 +1,6 @@
 # SelectiveDropHighlighter 
 
-A lightweight, client-side Fabric mod for Minecraft 1.21.11 that helps you keep track of the loot that matters.
+A lightweight, client-side Fabric mod for Minecraft that helps you keep track of the loot that matters.
 
 
 ## Features
