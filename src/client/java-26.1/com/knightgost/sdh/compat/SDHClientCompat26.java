@@ -2,18 +2,20 @@
 package com.knightgost.sdh.compat;
 
 import com.knightgost.sdh.SDHMenu;
+import com.knightgost.sdh.mixin.client.HandledScreenAccessor26;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import com.knightgost.sdh.mixin.client.HandledScreenAccessor26;
-import net.minecraft.sounds.SoundEvent;
-import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.Slot;
@@ -71,21 +73,20 @@ public class SDHClientCompat26 implements SDHClientCompat {
 
                 if (client.screen instanceof AbstractContainerScreen<?> screen) {
 
-                    sendMessage("§e[DEBUG] Inventory detected");
-
-                    Slot slot = ((HandledScreenAccessor26) screen).sdh$getHoveredSlot();
+                    Slot slot = ((HandledScreenAccessor26) screen)
+                            .sdh$getHoveredSlot();
 
                     if (slot != null && !slot.getItem().isEmpty()) {
 
                         Item item = slot.getItem().getItem();
 
-                        String itemId = BuiltInRegistries.ITEM.getKey(item).toString();
-                        String itemName = new ItemStack(item).getHoverName().getString();
+                        String itemId =
+                                BuiltInRegistries.ITEM.getKey(item).toString();
+
+                        String itemName =
+                                new ItemStack(item).getHoverName().getString();
 
                         events.onToggleItem(itemId, itemName);
-
-                    } else {
-                        sendMessage("§c[DEBUG] No item under cursor");
                     }
 
                 } else if (client.screen == null) {

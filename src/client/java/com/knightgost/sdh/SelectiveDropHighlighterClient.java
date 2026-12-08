@@ -36,7 +36,7 @@ public class SelectiveDropHighlighterClient implements ClientModInitializer {
                 isEnabled = !isEnabled;
 
                 compat.sendMessage(
-                        "§6[SDH]: "
+                        "§6[SDH] §eHighligher: "
                                 + (isEnabled ? "§aEnabled" : "§cDisabled")
                 );
 
