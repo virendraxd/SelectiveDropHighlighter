@@ -41,7 +41,11 @@ public abstract class ItemGlowMixin {
 
         if ((Object) this instanceof ItemEntity itemEntity) {
 
+            //? if >=26.1 {
             var item = itemEntity.getItem().getItem();
+            //?} else {
+            /*var item = itemEntity.getStack().getItem();
+             *///?}
 
             //? if >=26.1 {
             String itemId = BuiltInRegistries.ITEM.getKey(item).toString();
